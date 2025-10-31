@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Funcionário</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9; }
+        h1 { color: #333; text-align: center; }
+        form { max-width: 400px; margin: 0 auto; }
+        label { display: block; margin: 10px 0 5px; }
+        input { width: 100%; padding: 8px; margin-bottom: 10px; }
+        button { background-color: #0066cc; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background-color: #004d99; }
+    </style>
+</head>
+<body>
+    <h1>Editar Funcionário</h1>
+    <form method="POST" action="{{ url_for('editar_funcionario', id=funcionario['id']) }}">
+        <label for="funcionario">Funcionário:</label>
+        <input type="text" id="funcionario" name="funcionario" value="{{ funcionario['funcionario'] }}" required>
+        <button type="submit">Salvar</button>
+    </form>
+    <p style="text-align: center;"><a href="{{ url_for('listar_cadastros') }}">Voltar</a></p>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Material</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec); 
+            min-height: 100vh; 
+        }
+        h1 { color: #333; text-align: center; }
+        form { max-width: 400px; margin: 0 auto; }
+        label { display: block; margin: 10px 0 5px; }
+        input, select { width: 100%; padding: 8px; margin-bottom: 10px; }
+        button { background-color: #0066cc; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background-color: #004d99; }
+        .success { color: green; text-align: center; }
+        .error { color: red; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Cadastrar Material</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="{% if 'sucesso' in message.lower() %}success{% else %}error{% endif %}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('menu_admin') }}">
+        <label for="id_material">ID do Material:</label>
+        <input type="text" id="id_material" name="id_material" required>
+        <label for="apresentacao">Apresentação:</label>
+        <select id="apresentacao" name="apresentacao" required>
+            <option value="">Selecione o tipo de material</option>
+            <option value="Caixa">Caixa</option>
+            <option value="Unidade">Unidade</option>
+            <option value="Pacote">Pacote</option>
+            <option value="Kit">Kit</option>
+            <option value="Rolo">Rolo</option>
+        </select>
+        <label for="material">Nome do Material:</label>
+        <input type="text" id="material" name="material" required>
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" name="quantidade" min="1" required>
+        <button type="submit">Cadastrar</button>
+    </form>
+    <p style="text-align: center;"><a href="{{ url_for('menu') }}">Voltar ao Menu</a></p>
+</body>
+</html>

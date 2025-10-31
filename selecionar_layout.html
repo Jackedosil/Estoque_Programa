@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Selecionar Layout</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec); 
+            min-height: 100vh; 
+        }
+        h1 { color: #333; text-align: center; }
+        form { max-width: 400px; margin: 0 auto; }
+        label { display: block; margin: 10px 0 5px; }
+        select { width: 100%; padding: 8px; margin-bottom: 10px; }
+        button { background-color: #0066cc; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background-color: #004d99; }
+        .error { color: red; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Selecionar Layout</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('selecionar_layout') }}">
+        <label for="layout">Escolha o Modo de Impressão:</label>
+        <select id="layout" name="layout" required>
+            <option value="">Selecione uma opção</option>
+            <option value="96">PDF (96 Etiquetas por Página)</option>
+            <option value="elgin">Elgin L42Pro Full (32 x 22 mm)</option>
+        </select>
+        <button type="submit">Gerar Etiquetas</button>
+    </form>
+    <p style="text-align: center;"><a href="{{ url_for('menu') }}">Voltar ao Menu</a></p>
+</body>
+</html>

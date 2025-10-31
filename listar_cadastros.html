@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Listar Cadastros</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9; }
+        h1, h2 { color: #333; text-align: center; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #0066cc; color: white; }
+        .botao-editar { background-color: #ffcc00; color: #333; padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+        .botao-excluir { background-color: #cc0000; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+        .botao-editar:hover { background-color: #e6b800; }
+        .botao-excluir:hover { background-color: #b30000; }
+    </style>
+</head>
+<body>
+    <h1>Listar Cadastros</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: red; text-align: center;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2>Especialidades</h2>
+    <table>
+        <tr><th>ID</th><th>Especialidade</th><th>Ações</th></tr>
+        {% for esp in especialidades %}
+            <tr>
+                <td>{{ esp['id'] }}</td>
+                <td>{{ esp['especialidade'] }}</td>
+                <td>
+                    <a href="{{ url_for('editar_especialidade', id=esp['id']) }}" class="botao-editar">Editar</a>
+                    <a href="{{ url_for('excluir_especialidade', id=esp['id']) }}" class="botao-excluir" onclick="return confirm('Tem certeza que deseja excluir esta especialidade?');">Excluir</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Funcionários</h2>
+    <table>
+        <tr><th>ID</th><th>Funcionário</th><th>Ações</th></tr>
+        {% for func in funcionarios %}
+            <tr>
+                <td>{{ func['id'] }}</td>
+                <td>{{ func['funcionario'] }}</td>
+                <td>
+                    <a href="{{ url_for('editar_funcionario', id=func['id']) }}" class="botao-editar">Editar</a>
+                    <a href="{{ url_for('excluir_funcionario', id=func['id']) }}" class="botao-excluir" onclick="return confirm('Tem certeza que deseja excluir este funcionário?');">Excluir</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <p style="text-align: center;"><a href="{{ url_for('menu') }}">Voltar ao Menu</a></p>
+</body>
+</html>

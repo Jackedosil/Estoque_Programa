@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dispensar Material</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec); 
+            min-height: 100vh; 
+        }
+        h1 { color: #333; text-align: center; }
+        form { max-width: 600px; margin: 0 auto; }
+        label { display: block; margin: 10px 0 5px; }
+        input, select { width: 100%; padding: 8px; margin-bottom: 10px; }
+        button { background-color: #0066cc; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background-color: #004d99; }
+        .error { color: red; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Dispensar Material</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('menu_usuario') }}">
+        <label for="id_material">ID do Material:</label>
+        <input type="text" id="id_material" name="id_material" placeholder="Digite o ID do material">
+
+        <label for="material">Nome do Material:</label>
+        <select id="material" name="material">
+            <option value="">Selecione um material</option>
+            {% for item in estoque %}
+                <option value="{{ item['material'] }}">{{ item['material'] }} ({{ item['apresentacao'] }}) - Estoque: {{ item['quantidade'] }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" name="quantidade" min="1" required>
+
+        <label for="quantidade_codigos">Quantidade de Etiquetas:</label>
+        <input type="number" id="quantidade_codigos" name="quantidade_codigos" min="1" required>
+
+        <label for="especialidade">Especialidade:</label>
+        <select id="especialidade" name="especialidade" required>
+            <option value="">Selecione uma especialidade</option>
+            {% for esp in especialidades %}
+                <option value="{{ esp['id'] }}">{{ esp['especialidade'] }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="responsavel">Responsável:</label>
+        <select id="responsavel" name="responsavel" required>
+            <option value="">Selecione um responsável</option>
+            {% for func in funcionarios %}
+                <option value="{{ func['id'] }}">{{ func['funcionario'] }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Dispensar Material</button>
+    </form>
+    <p style="text-align: center;"><a href="{{ url_for('menu') }}">Voltar ao Menu</a></p>
+</body>
+</html>

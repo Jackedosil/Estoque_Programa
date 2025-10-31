@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Download do PDF de Etiquetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Download do PDF de Etiquetas</h2>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+        <p>O arquivo PDF com os códigos de barras foi gerado. Faça o download abaixo e imprima manualmente. Certifique-se de usar as configurações recomendadas na impressora.</p>
+        <a href="{{ url_for('selecionar_impressora') }}" class="btn">Baixar PDF</a>
+        <a href="{{ url_for('menu') }}" class="btn">Voltar ao Menu Inicial</a>
+    </div>
+</body>
+</html>
